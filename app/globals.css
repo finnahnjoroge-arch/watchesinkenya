@@ -1,0 +1,321 @@
+@import "tailwindcss";
+
+@plugin "@tailwindcss/container-queries";
+@plugin "@tailwindcss/typography";
+
+/* Make dark mode opt-in (class-based) so storefront stays light
+   regardless of the user's OS color-scheme. Admin opts in via the
+   `.dark` class on its layout. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  :root {
+    --radius: 0.5rem;
+  }
+}
+
+@supports (font: -apple-system-body) and (-webkit-appearance: none) {
+  img[loading="lazy"] {
+    clip-path: inset(0.6px);
+  }
+}
+
+a,
+input,
+button {
+  @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-50;
+}
+
+[role="button"]:not([disabled]),
+button:not([disabled]) {
+  @apply cursor-pointer;
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+    .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-neutral-300, #d4d4d4) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background-color: var(--color-neutral-300, #d4d4d4);
+  }
+
+  .dark .scrollbar-thin {
+    scrollbar-color: var(--color-neutral-600, #525252) transparent;
+  }
+
+    .dark .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: var(--color-neutral-600, #525252);
+  }
+
+  .sticky-toolbar {
+    position: sticky;
+    top: 0px;
+    z-index: 40;
+  }
+}
+
+/* Tiptap Editor Styles */
+@layer components {
+  /* Editor container */
+  .tiptap {
+    @apply outline-none;
+  }
+
+  /* Placeholder styling */
+  .tiptap p.is-editor-empty:first-child::before {
+    @apply pointer-events-none float-left h-0 text-neutral-400 dark:text-neutral-500;
+    content: attr(data-placeholder);
+  }
+
+  /* Typography - Headings */
+  .tiptap h1 {
+    @apply mb-4 text-3xl font-bold text-neutral-900 dark:text-white;
+  }
+
+  .tiptap h2 {
+    @apply mb-3 text-2xl font-bold text-neutral-900 dark:text-white;
+  }
+
+  .tiptap h3 {
+    @apply mb-2 text-xl font-semibold text-neutral-900 dark:text-white;
+  }
+
+  /* Paragraphs */
+  .tiptap p {
+    @apply mb-3 leading-relaxed text-neutral-800 dark:text-neutral-200;
+  }
+
+  /* Lists */
+  .tiptap ul {
+    @apply mb-3 list-disc pl-6 text-neutral-800 dark:text-neutral-200;
+  }
+
+  .tiptap ol {
+    @apply mb-3 list-decimal pl-6 text-neutral-800 dark:text-neutral-200;
+  }
+
+  .tiptap li {
+    @apply mb-1;
+  }
+
+  /* Blockquotes */
+  .tiptap blockquote {
+    @apply mb-3 border-l-4 border-neutral-300 pl-4 italic text-neutral-600 dark:border-neutral-600 dark:text-neutral-400;
+  }
+
+    /* Links */
+  .tiptap a {
+    @apply text-blue-600 underline hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300;
+  }
+
+  /* Links in Tiptap editor - make them editable, not clickable */
+  .ProseMirror a {
+    cursor: text;
+    pointer-events: auto;
+  }
+
+  /* Visual indicator for links in editor on hover */
+  .ProseMirror a:hover {
+    @apply rounded bg-blue-100 dark:bg-blue-900/30;
+  }
+
+  /* Images */
+  .tiptap img {
+    @apply my-4 h-auto max-w-full rounded-md;
+  }
+
+  /* Text alignment */
+  .tiptap .text-left {
+    @apply text-left;
+  }
+
+  .tiptap .text-center {
+    @apply text-center;
+  }
+
+  .tiptap .text-right {
+    @apply text-right;
+  }
+
+  /* Bold, Italic, Underline, Strike */
+  .tiptap strong {
+    @apply font-bold text-neutral-900 dark:text-white;
+  }
+
+  .tiptap em {
+    @apply italic;
+  }
+
+  .tiptap u {
+    @apply underline;
+  }
+
+  .tiptap s {
+    @apply line-through;
+  }
+
+  /* Selection styling */
+  .tiptap ::selection {
+    @apply bg-blue-200 dark:bg-blue-900;
+  }
+
+  /* Focus outline for the editor */
+  .tiptap:focus {
+    @apply outline-none;
+  }
+
+  /* Editor content wrapper focus state */
+  .ProseMirror-focused {
+    @apply outline-none;
+  }
+
+  /* Ensure proper dark mode for prose content */
+  .dark .tiptap h1,
+  .dark .tiptap h2,
+  .dark .tiptap h3,
+  .dark .tiptap h4,
+  .dark .tiptap h5,
+  .dark .tiptap h6 {
+    @apply text-white;
+  }
+
+  .dark .tiptap p,
+  .dark .tiptap ul,
+  .dark .tiptap ol,
+  .dark .tiptap li {
+    @apply text-neutral-200;
+  }
+
+  .dark .tiptap strong {
+    @apply text-white;
+  }
+
+  /* Nested lists */
+  .tiptap ul ul,
+  .tiptap ol ol,
+  .tiptap ul ol,
+  .tiptap ol ul {
+    @apply mt-1;
+  }
+}
+
+/* YouTube embed — responsive 16:9 on all screens */
+div[data-youtube-video] {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+div[data-youtube-video] iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  border: none;
+  border-radius: 6px;
+}
+
+/* Hide scrollbar but keep scroll functionality */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.cart-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+html, body {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===== CTA button effects ===== */
+.cta-fx-pulse { animation: cta-pulse 1.8s ease-in-out infinite; }
+@keyframes cta-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+
+.cta-fx-glow { animation: cta-glow 2s ease-in-out infinite; }
+@keyframes cta-glow {
+  0%, 100% { box-shadow: 0 0 6px 0 rgba(212, 175, 55, 0.35); }
+  50% { box-shadow: 0 0 18px 4px rgba(212, 175, 55, 0.75); }
+}
+
+.cta-fx-bounce { animation: cta-bounce 2.2s ease infinite; }
+@keyframes cta-bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-6px); }
+  60% { transform: translateY(-3px); }
+}
+
+.cta-fx-lift { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.cta-fx-lift:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25); }
+.cta-fx-lift:active { transform: translateY(0); }
+
+.cta-fx-ring { animation: cta-ring 2s ease-out infinite; }
+@keyframes cta-ring {
+  0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55); }
+  70% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+}
+
+.cta-fx-shimmer { position: relative; overflow: hidden; }
+.cta-fx-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg);
+  animation: cta-shine 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes cta-shine { 0% { left: -75%; } 60%, 100% { left: 130%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="cta-fx-"], [class*="cta-fx-"]::after { animation: none !important; }
+}
