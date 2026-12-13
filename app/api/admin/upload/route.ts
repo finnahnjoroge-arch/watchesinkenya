@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
     });
 
     return NextResponse.json({
-      url: String(result.secure_url).replace(/^https?:\/\/res\.cloudinary\.com\/dgzypiwlo\//, `${process.env.NEXT_PUBLIC_SITE_URL || "https://www.crown-dial.store"}/media/`),
+      url: result.secure_url,
       publicId: result.public_id,
     });
   } catch (error: any) {

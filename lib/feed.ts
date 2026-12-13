@@ -226,7 +226,7 @@ export function formatGoogleXml(products: FeedProduct[]): string {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">
   <channel>
-    <title>Crown &amp; Dial</title>
+    <title>Watches in Kenya</title>
     <link>${baseUrl}</link>
     <description>Product feed for Google Merchant Center</description>
     ${items}
@@ -260,7 +260,7 @@ export function formatFacebookXml(products: FeedProduct[]): string {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>Crown &amp; Dial</title>
+    <title>Watches in Kenya</title>
     <link>${baseUrl}</link>
     <description>Product feed for Facebook Catalog</description>
     ${items}
